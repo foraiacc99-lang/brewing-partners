@@ -1,0 +1,14 @@
+# Dependencies (only needed for local screenshot tooling)
+node_modules/
+
+# Local dev / tooling artifacts
+temporary screenshots/
+serve.mjs
+screenshot.mjs
+screenshot-mobile.mjs
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
