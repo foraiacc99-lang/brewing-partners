@@ -74,31 +74,6 @@
     ::-webkit-scrollbar-track { background: var(--bg-secondary); }
     ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 99px; }
 
-    /* ─── Custom cursor ─── */
-    .cursor {
-      width: 12px; height: 12px;
-      background: var(--accent);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9999;
-      transform: translate(-50%, -50%);
-      transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
-      mix-blend-mode: multiply;
-    }
-    .cursor-ring {
-      width: 36px; height: 36px;
-      border: 1.5px solid var(--accent);
-      border-radius: 50%;
-      position: fixed;
-      top: 0; left: 0;
-      pointer-events: none;
-      z-index: 9998;
-      transform: translate(-50%, -50%);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s ease, height 0.3s ease;
-    }
-
     /* ─── Navigation ─── */
     #nav {
       position: fixed;
@@ -232,7 +207,7 @@
     .hero-bg {
       position: absolute;
       inset: 0;
-      background: url('interior.png') center center / cover no-repeat;
+      background: url('hero-bg.jpg') center center / cover no-repeat;
       transform: scale(1.07);
       will-change: transform;
       filter: brightness(1.03) contrast(1.02);
@@ -1153,9 +1128,7 @@
 <!-- Grain overlay -->
 <div class="grain-overlay"></div>
 
-<!-- Custom Cursor -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
+
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" id="mobileMenu">
@@ -1509,39 +1482,7 @@
     gsap.ticker.add((time) => { lenis.raf(time * 1000); });
   }
 
-  /* ─── Custom Cursor ─── */
-  const cursor = document.getElementById('cursor');
-  const cursorRing = document.getElementById('cursorRing');
-  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
 
-  document.addEventListener('mousemove', e => {
-    mouseX = e.clientX; mouseY = e.clientY;
-    cursor.style.left = mouseX + 'px';
-    cursor.style.top = mouseY + 'px';
-  });
-
-  (function animateRing() {
-    ringX += (mouseX - ringX) * 0.12;
-    ringY += (mouseY - ringY) * 0.12;
-    cursorRing.style.left = ringX + 'px';
-    cursorRing.style.top = ringY + 'px';
-    requestAnimationFrame(animateRing);
-  })();
-
-  document.querySelectorAll('a, button, .food-card, .gallery-thumb').forEach(el => {
-    el.addEventListener('mouseenter', () => {
-      cursor.style.width = '20px';
-      cursor.style.height = '20px';
-      cursorRing.style.width = '52px';
-      cursorRing.style.height = '52px';
-    });
-    el.addEventListener('mouseleave', () => {
-      cursor.style.width = '12px';
-      cursor.style.height = '12px';
-      cursorRing.style.width = '36px';
-      cursorRing.style.height = '36px';
-    });
-  });
 
   /* ─── Nav scroll ─── */
   const nav = document.getElementById('nav');
